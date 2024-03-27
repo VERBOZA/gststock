@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Idea;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
@@ -9,25 +10,13 @@ class DashboardController extends Controller
 
     public function index()
     {
-        $users=[
-            [
-                'name'=>'Alex',
-                'age'=>30,
-            ],
-            [
-                'name'=>'Dan',
-                'age'=>25,
-            ],
-            [
-                'name'=>'jack',
-                'age'=>16,
-            ]
-            ];
-        return view(
-            'dashboard',
-            [
-                'users'=>$users
-            ]
-            );
+        $idea= new Idea([
+            'content'=>'helloo guyss!!',
+        ]);
+        $idea->save();
+
+        return  view('dashboard',[
+          'ideas'=>idea::orderby('created_at','DESC')->get()
+        ]);
     }
 }
