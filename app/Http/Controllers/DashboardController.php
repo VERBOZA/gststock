@@ -13,7 +13,7 @@ class DashboardController extends Controller
 
 
         return  view('dashboard',[
-          'ideas'=>idea::orderby('created_at','DESC')->get()
+          'ideas'=>idea::orderby('created_at','DESC')->paginate(5)
         ]);
     }
 }
