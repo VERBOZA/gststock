@@ -7,6 +7,11 @@ use Illuminate\Http\Request;
 
 class IdeaController extends Controller
 {
+    public function show(Idea $idea)
+    {
+        return view('idea.show',compact('idea'));
+    }
+
     public function store()
     {
         request()->validate([
@@ -20,10 +25,10 @@ class IdeaController extends Controller
         return redirect()->route('dashboard')->with('success','Idea was created successfully!');
     }
 
-    public function destroy($id)
+    public function destroy(Idea $id)
     {
 
-       $idea= Idea::where('id',$id)->firstOrFail()->delete();
+       $id->delete();
 
 
        return redirect()->route('dashboard')->with('success','Idea was deleted successfully!');
