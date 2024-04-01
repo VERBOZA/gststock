@@ -10,10 +10,14 @@ class DashboardController extends Controller
 
     public function index()
     {
+        $idea=Idea::orderby('created_at','DESC');
 
+        if(request()->has('search')){
+            $idea=$idea->where('content','like','%'.request()->get('search','').'%');
+        }
 
         return  view('dashboard',[
-          'ideas'=>idea::orderby('created_at','DESC')->paginate(5)
+          'ideas'=>$idea->paginate(5)
         ]);
     }
 }
