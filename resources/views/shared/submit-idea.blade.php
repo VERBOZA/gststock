@@ -3,13 +3,13 @@
     <form action="{{route('idea.create')}}" method="post">
         @csrf
         <div class="mb-3">
-            <textarea name='idea' class="form-control" id="idea" rows="3"></textarea>
-            @error('idea')
+            <textarea name='content' class="form-control" id="content" rows="3"></textarea>
+            @error('content')
                 <span class="d-block fs-6 text-danger mt-2">{{$message}} </span>
             @enderror
         </div>
         <div class="">
-            <button class="btn btn-dark"> Share </button>
+            <button class="btn btn-dark btn-sm"> Update </button>
         </div>
     </form>
 </div>
