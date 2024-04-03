@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CommentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\IdeaController;
 use App\Http\Controllers\ProfileController;
@@ -27,6 +28,8 @@ Route::get('/idea/{idea}/edit', [IdeaController::class , 'edit'])->name('idea.ed
 Route::put('/idea/{idea}', [IdeaController::class , 'update'])->name('idea.update');
 
 Route::get('/idea/{idea}', [IdeaController::class , 'show'])->name('idea.show');
+
+Route::post('/idea/{idea}/comments', [CommentController::class , 'store'])->name('idea.comments.store');
 
 Route::get('/terms', function(){
     return view('terms');
