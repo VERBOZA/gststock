@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\IdeaController;
@@ -34,6 +35,10 @@ Route::post('/idea/{idea}/comments', [CommentController::class , 'store'])->name
 Route::get('/terms', function(){
     return view('terms');
 });
+
+Route::get('/register', [AuthController::class , 'register'])->name('register');
+
+Route::post('/register', [AuthController::class , 'register']);
 
 require __DIR__.'/auth.php';
 
