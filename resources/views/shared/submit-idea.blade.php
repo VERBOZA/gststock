@@ -1,3 +1,4 @@
+@auth
 <h4> Share yours ideas </h4>
 <div class="row">
     <form action="{{route('idea.create')}}" method="post">
@@ -9,7 +10,12 @@
             @enderror
         </div>
         <div class="">
-            <button class="btn btn-dark btn-sm"> Update </button>
+            <button class="btn btn-dark btn-sm"> Share </button>
         </div>
     </form>
 </div>
+@endauth
+
+@guest
+    <h4> Login To Share yours ideas </h4>
+@endguest

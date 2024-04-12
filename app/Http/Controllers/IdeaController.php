@@ -17,28 +17,41 @@ class IdeaController extends Controller
         $validated=request()->validate([
             'content' => 'required|min:5|max:240',
         ]);
-        $idea = Idea::create([
-            'content' => request()->get('content', ''),
-        ]);
+
+        $validated['user_id']= auth()->id();
+        Idea::create($validated);
 
         return redirect()->route('dashboard')->with('success', 'Idea was created successfully!');
     }
 
-    public function destroy(Idea $id)
+    public function destroy(Idea $idea)
     {
-        $id->delete();
+        if(auth()->id()!==$idea->user_id)
+        {
+            abort(404);
+        }
+        $idea->delete();
 
         return redirect()->route('dashboard')->with('success', 'Idea was deleted successfully!');
     }
 
     public function edit(Idea $idea)
     {
+        if(auth()->id()!==$idea->user_id)
+        {
+            abort(404);
+        }
         $editing = true;
         return view('idea.show', compact('idea', 'editing'));
     }
 
     public function update(Idea $idea)
     {
+        {
+            if(auth()->id()!==$idea->user_id)
+            {
+                abort(404);
+            }
         $validated=request()->validate([
             'content' => 'required|min:5|max:240',
         ]);
@@ -47,5 +60,6 @@ class IdeaController extends Controller
         return redirect()
             ->route('idea.show', $idea->id)
             ->with('success', 'Idea updated successfully!');
+        }
     }
 }
