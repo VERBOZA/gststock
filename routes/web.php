@@ -40,6 +40,7 @@ Route::group(['prefix'=>'idea/','as'=>'idea.'],function()
         Route::post('/{idea}/comments', [CommentController::class , 'store'])->name('comments.store');
     });
 });
+Route::get('profile',[UserController::class,'profile'])->middleware('auth')->name('profile');
 Route::resource('users', UserController::class)->only('show','edit','update')->middleware('auth');
 Route::get('/terms', function(){
     return view('terms');
