@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\DashboardController;
@@ -45,5 +46,6 @@ Route::resource('users', UserController::class)->only('show','edit','update')->m
 Route::get('/terms', function(){
     return view('terms');
 });
+Route::get('/admin', [AdminDashboardController::class , 'index'])->name('admin.dashboard')->middleware(['auth','admin']);
 //require __DIR__.'/auth.php';
 

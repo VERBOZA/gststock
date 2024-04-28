@@ -17,7 +17,12 @@
                         <a class="nav-link" href="{{ route('register') }}">Register</a>
                     </li>
                 @endguest
-                @auth
+                @auth()
+                    @if(Auth::user()->is_admin)
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('admin.dashboard') }}">Admin Dasshboard</a>
+                    </li>
+                    @endif
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('profile') }}">{{Auth::user()->name}}</a>
                     </li>
