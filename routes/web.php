@@ -46,6 +46,6 @@ Route::resource('users', UserController::class)->only('show','edit','update')->m
 Route::get('/terms', function(){
     return view('terms');
 });
-Route::get('/admin', [AdminDashboardController::class , 'index'])->name('admin.dashboard')->middleware(['auth','admin']);
+Route::get('/admin', [AdminDashboardController::class , 'index'])->name('admin.dashboard')->middleware(['auth','can:admin']);
 //require __DIR__.'/auth.php';
 

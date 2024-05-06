@@ -26,10 +26,7 @@ class IdeaController extends Controller
 
     public function destroy(Idea $idea)
     {
-        if(auth()->id()!==$idea->user_id)
-        {
-            abort(404);
-        }
+        $this->authorize('idea.delete',$idea);
         $idea->delete();
 
         return redirect()->route('dashboard')->with('success', 'Idea was deleted successfully!');
@@ -37,21 +34,14 @@ class IdeaController extends Controller
 
     public function edit(Idea $idea)
     {
-        if(auth()->id()!==$idea->user_id)
-        {
-            abort(404);
-        }
+        $this->authorize('idea.edit',$idea);
         $editing = true;
         return view('idea.show', compact('idea', 'editing'));
     }
 
     public function update(Idea $idea)
     {
-        {
-            if(auth()->id()!==$idea->user_id)
-            {
-                abort(404);
-            }
+        $this->authorize('idea.edit',$idea);
         $validated=request()->validate([
             'content' => 'required|min:5|max:240',
         ]);
@@ -60,6 +50,6 @@ class IdeaController extends Controller
         return redirect()
             ->route('idea.show', $idea->id)
             ->with('success', 'Idea updated successfully!');
-        }
+
     }
 }
